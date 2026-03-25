@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight, LayoutGrid, Mail, BookOpen, Users, FolderKanban, Sparkles } from 'lucide-react';
 
 const FEATURED_APPS = [
@@ -100,13 +99,12 @@ export default function Hero() {
 
             <div className="mt-12 lg:mt-16 relative overflow-hidden rounded-2xl border border-border bg-muted/30 shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-700 delay-700 group hover:shadow-primary/10 transition-shadow">
               <div className="aspect-[16/10] sm:aspect-[2/1] relative">
-                <Image
+                <img
                   src={HERO_IMAGE}
                   alt="Team collaborating at a table with laptops"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  priority
+                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none" aria-hidden />
                 <div className="absolute inset-0 ring-1 ring-inset ring-border rounded-2xl pointer-events-none" aria-hidden />

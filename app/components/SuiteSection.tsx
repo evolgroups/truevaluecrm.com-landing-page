@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight, Box, Star, Quote } from 'lucide-react';
 
 const TESTIMONIAL_IMAGE =
@@ -50,7 +49,7 @@ export default function SuiteSection() {
               </div>
               <div className="mt-6 flex items-center gap-4">
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-primary/10">
-                  <Image src={TESTIMONIAL_IMAGE} alt="" fill className="object-cover" sizes="56px" />
+                  <img src={TESTIMONIAL_IMAGE} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
                 </div>
                 <div>
                   <cite className="not-italic font-bold text-foreground text-base">Prakarsh G.</cite>

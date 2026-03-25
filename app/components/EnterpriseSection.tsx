@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight, Building2, Shield, Headphones, Globe, Quote } from 'lucide-react';
 
 const CITY_IMAGE =
@@ -21,12 +20,12 @@ export default function EnterpriseSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="space-y-6 order-2 lg:order-1">
             <div className="relative overflow-hidden rounded-2xl border border-border bg-card aspect-[2/1] sm:aspect-[16/9] shadow-2xl hover:shadow-primary/10 transition-shadow group">
-              <Image
+              <img
                 src={CITY_IMAGE}
                 alt="Enterprise cityscape"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent pointer-events-none" aria-hidden />
               <Quote className="absolute bottom-6 left-6 w-12 h-12 text-background/40" aria-hidden />
@@ -37,7 +36,7 @@ export default function EnterpriseSection() {
               </blockquote>
               <div className="mt-6 flex items-center gap-4">
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-primary/20">
-                  <Image src={TESTIMONIAL_AVATAR} alt="" fill className="object-cover" sizes="56px" />
+                  <img src={TESTIMONIAL_AVATAR} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
                 </div>
                 <div>
                   <cite className="not-italic font-bold text-foreground text-base">Thomas John</cite>
